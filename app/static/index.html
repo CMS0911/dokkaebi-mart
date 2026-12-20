@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새벽 세 시, 도깨비 편의점 — Dokkaebi Mart</title>
+<meta name="description" content="잠 안 오는 새벽 세 시에만 문을 여는 도깨비 편의점. 전화를 걸면 300년 야간 근무를 한 도깨비 점원이 받고, 다시 걸면 당신을 기억합니다. Twilio Voice AI Hackathon 2027 · Track 2 (Voice-First NPC).">
+<style>
+  :root { --night:#0b1020; --night2:#121a33; --gold:#f2c46d; --mint:#7fe3c0; --ink:#eef2ff; --muted:#9aa7c7; --line:#26304f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 700px at 70% -10%, #1b2750 0%, var(--night) 55%) fixed, var(--night); color: var(--ink);
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 72px; }
+  header .tag { display:inline-block; font-size: 12px; letter-spacing:.08em; color: var(--gold); border:1px solid var(--line); padding:4px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 16px 0 6px; line-height:1.2; }
+  h1 small { display:block; font-size: 16px; color: var(--muted); font-weight:500; margin-top:8px; }
+  .lead { font-size: 18px; color: #d7def7; max-width: 720px; }
+  .cta { display:flex; gap:12px; flex-wrap: wrap; margin: 24px 0 8px; }
+  .btn { display:inline-block; padding: 12px 18px; border-radius: 12px; text-decoration:none; font-weight:700; border:1px solid var(--line); color: var(--ink); background: var(--night2); }
+  .btn.primary { background: linear-gradient(135deg, var(--gold), #e39a3b); color:#20160a; border-color: transparent; }
+  .note { color: var(--muted); font-size: 13px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 22px; margin-bottom: 12px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--night2); border:1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card .num { font-size: 26px; font-weight: 800; color: var(--gold); display:block; }
+  .card .src { font-size: 12px; color: var(--muted); }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 8px; }
+  .guard { border:1px solid #4b3d1f; background: #1b1a12; border-radius: 14px; padding: 16px 18px; }
+  .guard strong { color: var(--gold); }
+  code { background:#18213f; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top:1px solid var(--line); padding-top: 16px; }
+  a { color: var(--mint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">TWILIO VOICE AI HACKATHON 2027 · TRACK 2 · VOICE-FIRST NPC</span>
+    <h1>새벽 세 시, 도깨비 편의점
+      <small>Dokkaebi Mart — a convenience store that only opens at 3 a.m., run by a dokkaebi who remembers you.</small>
+    </h1>
+    <p class="lead">잠 안 오는 새벽 세 시에만 문을 여는 편의점. 전화를 걸면 삼백 년 야간 근무를 한 도깨비 점원이 받습니다.
+      손님은 간식이 아니라 오늘의 하소연과 <strong>'위로 주문'</strong>을 하고, 도깨비는 그것을 영수증에 적어 둡니다.
+      다시 걸면 — “어? 아까 그 손님이네.”</p>
+    <div class="cta">
+      <a class="btn primary" href="/demo">웹 음성 데모 해보기 →</a>
+      <a class="btn" href="/ledger">공개 「새벽 장부」 보기</a>
+    </div>
+    <p class="note">전화번호로 거는 라이브 데모는 Twilio 업그레이드·번호 구매 후 공개합니다. 지금은 브라우저 웹 데모로 같은 대화 엔진을 체험할 수 있어요.</p>
+  </header>
+
+  <section>
+    <h2>전화가 걸려오면</h2>
+    <ol class="steps">
+      <li><strong>딸랑—</strong> “어서 오세요. 새벽 세 시에만 문을 여는 도깨비 편의점이에요. 오늘은 뭐 때문에 잠이 안 오세요?”</li>
+      <li>도깨비는 되묻고 농담 섞어 받아 준 뒤 <strong>주문</strong>을 받습니다. “따뜻한 우동 하나, 계란 두 개(서비스), 잔소리 없는 덕담 하나.”</li>
+      <li>대화 중 <strong>도구 호출</strong> — 오늘의 진열대(<code>shelf</code>), 지난 주문을 적어 둔 손님 장부(<code>tab</code>), 익명 영수증(<code>nightLog</code>), 기억 저장(<code>remember</code>).</li>
+      <li>끼어들기·정정(“잠깐, 매운 거 말고요.”)은 웃으면서 받아 줍니다. 통화가 끝나면 <strong>기억 3줄</strong>과 <strong>영수증 한 줄</strong>이 남습니다.</li>
+      <li>다시 걸면 “어? 지난번에 오신 손님이네요. 우동에 계란 두 개 말이지요?” — 통화할수록 나아집니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>왜 이 전화인가 — 대한민국 새벽 세 시의 숫자</h2>
+    <div class="grid">
+      <div class="card"><span class="num">824만 4천 (36.6%)</span>1인 가구 — 역대 최고. 서울은 40.5%.<div class="src">국가데이터처, 「2026 통계로 보는 1인가구」, 2026.12</div></div>
+      <div class="card"><span class="num">48.9%</span>1인 가구가 “평소 외롭다” (전체 가구 38.2%).<div class="src">국가데이터처, 「2025년 사회조사」</div></div>
+      <div class="card"><span class="num">61.4%</span>서울 외로움 상담전화 ‘외로움안녕120’ 상담이 야간·심야. 이용자 81% “털어놓을 대화 상대가 필요”.<div class="src">서울특별시, 2026.3</div></div>
+      <div class="card"><span class="num">47.3%</span>자살예방상담전화 109 응대율 (2025년 인입 35만 2,914건).<div class="src">보건복지부 자료, 2026.9</div></div>
+      <div class="card"><span class="num">79만 7,862명</span>불면증 진료 환자 (2025년). 서울 송파구는 전국 시군구 3위.<div class="src">건강보험심사평가원, 2026.8</div></div>
+    </div>
+    <p class="note">※ 1인 가구 ≠ 외로움. 위 수치는 “말할 사람이 없는 밤”의 존재를 보여 주는 공식 통계이며, 이 서비스가 치료나 상담을 대신한다는 뜻이 아닙니다.</p>
+  </section>
+
+  <section class="guard">
+    <h2>안전장치 — 위기 신호가 보이면 도깨비는 캐릭터를 내려놓습니다</h2>
+    <p><strong>도깨비 편의점은 전문 상담·치료를 대신하지 않습니다.</strong> 자해·자살·타인 위해 등 위기 신호가 감지되면
+      대화 엔진이 LLM보다 먼저 멈추고, 캐릭터를 내려놓은 뒤 아래 24시간 무료 번호를 안내하고 통화를 마칩니다.</p>
+    <p><strong>109</strong> 자살예방상담전화 · <strong>1577-0199</strong> 정신건강 위기상담 · <strong>129</strong> 복지 위기 알림</p>
+    <p class="note">통화 내용은 기억용 3줄 요약만 저장하고, 전화번호는 해시로만 보관합니다. “잊어 줘”라고 말하면 장부를 지웁니다. 공개 ‘새벽 장부’에는 이름·번호 없이 영수증 한 줄만 익명으로 올라갑니다.</p>
+  </section>
+
+  <section>
+    <h2>어떻게 만들었나</h2>
+    <p><strong>Twilio Conversation Relay</strong>(웹소켓) → <strong>LLM 오케스트레이터</strong>(함수 호출 5종: <code>shelf</code>·<code>tab</code>·<code>remember</code>·<code>nightLog</code>·<code>forget</code>) → <strong>SQLite 통화 간 기억</strong> → <strong>ElevenLabs v4 보이스</strong>(한국어/영어 전환, Deepgram 자동 언어 감지 “multi”).
+      브라우저 데모는 같은 대화 엔진을 Web Speech API로 체험할 수 있게 한 것입니다.</p>
+    <p class="note">Twilio <code>&lt;ConversationRelay&gt;</code> · TwiML <code>/voice</code> · WebSocket <code>/ws</code> · 웹 데모 <code>/api/chat</code> · 장부 <code>/api/ledger</code> · 상태 <code>/healthz</code></p>
+  </section>
+
+  <footer>
+    Built by Minseo Choi (최민서) for the Twilio Voice AI Hackathon 2027 · Track 2: The Voice-First NPC ·
+    <a href="https://github.com/CMS0911/dokkaebi-mart">GitHub (source, MIT)</a> ·
+    AI-generated voice and images are marked where used.
+  </footer>
+</div>
+</body>
+</html>

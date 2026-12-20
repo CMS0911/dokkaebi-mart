@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새벽 장부 — Dokkaebi Mart Midnight Ledger</title>
+<style>
+  :root { --night:#0b1020; --night2:#121a33; --gold:#f2c46d; --mint:#7fe3c0; --ink:#eef2ff; --muted:#9aa7c7; --line:#26304f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background: var(--night); color: var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  .paper { background: #131c36; border: 1px solid var(--line); border-radius: 16px; padding: 8px 20px; font-family: "Nanum Myeongjo", "AppleMyungjo", Georgia, serif; }
+  .row { display:flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #2a3558; }
+  .row:last-child { border-bottom: 0; }
+  .time { color: var(--gold); font-variant-numeric: tabular-nums; min-width: 56px; }
+  .en { display:block; color: var(--muted); font-size: 13px; font-family: inherit; }
+  .empty { color: var(--muted); padding: 20px 0; }
+  a { color: var(--mint); }
+  footer { margin-top: 24px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>새벽 장부 · Midnight Ledger</h1>
+  <p class="sub">새벽 세 시, 도깨비 편의점에 들어온 손님들의 <strong>익명 영수증 한 줄</strong>. 이름도 번호도, 통화 내용도 남지 않습니다.
+    <a href="/">← 도깨비 편의점 소개</a> · <a href="/demo">웹 데모 해보기</a></p>
+  <div class="paper" id="paper"><div class="empty">장부를 펼치는 중…</div></div>
+  <footer>도깨비 편의점은 전문 상담·치료를 대신하지 않습니다. 위기 시 109 · 1577-0199 · 129</footer>
+</div>
+<script>
+async function load() {
+  const paper = document.getElementById('paper');
+  try {
+    const res = await fetch('/api/ledger?limit=40');
+    const data = await res.json();
+    paper.innerHTML = '';
+    if (!data.lines || !data.lines.length) {
+      paper.innerHTML = '<div class="empty">아직 아무도 다녀가지 않았어요. 오늘 밤 첫 손님이 되어 보세요.</div>';
+      return;
+    }
+    for (const line of data.lines) {
+      const row = document.createElement('div'); row.className = 'row';
+      const time = document.createElement('div'); time.className = 'time'; time.textContent = line.time || '';
+      const body = document.createElement('div');
+      body.textContent = line.line_ko || line.line_en || '';
+      if (line.line_ko && line.line_en) {
+        const en = document.createElement('span'); en.className = 'en'; en.textContent = line.line_en; body.appendChild(en);
+      }
+      row.appendChild(time); row.appendChild(body); paper.appendChild(row);
+    }
+  } catch (e) { paper.innerHTML = '<div class="empty">장부를 펼치지 못했어요: ' + e + '</div>'; }
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

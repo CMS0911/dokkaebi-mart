@@ -1,0 +1,27 @@
+# Render Blueprint — one Web Service (FastAPI + WebSocket on the same port).
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: dokkaebi-mart
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: REQUIRE_SIGNATURE
+        value: "true"
+      - key: TWILIO_VOICE
+        value: UgBBYS2sOqTuMpoF3BR0-v4
+      - key: CALLER_HASH_PEPPER
+        generateValue: true

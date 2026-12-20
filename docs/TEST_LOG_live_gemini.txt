@@ -1,0 +1,50 @@
+Gemini call failed: Client error '429 Too Many Requests' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Gemini summarize failed: Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+model: gemini-3.5-flash-lite
+
+===== call-1 =====
+손님  > 오늘 회사에서 엄청 혼났어요. 잠이 안 와요.
+도깨비> 어이쿠, 첫 방문부터 회사에서 호된 날을 겪으셨군요. 
+삼백 년을 살아도 위에서 쏟아지는 잔소리만큼 쓰디쓴 건 없더라고요.
+이럴 때는 우리 편의점에서 뜨끈한 거라도 하나 비우고 가셔야 속이 풀릴 텐데, 오늘 밤엔 어떤 걸로 위로를 채워 드릴까요?
+       [tools: -]
+손님  > 오늘 뭐 있어요?
+도깨비> 오늘 선반에는 따뜻한 우동이랑 어묵 국물, 살얼음 뜬 식혜, 그리고 몸이 노곤해지는 생강차가 들어와 있네요.
+서비스로 계란 두 개랑 잔소리 없는 덕담도 얹어 드릴 수 있는데, 어떤 걸로 데워 드릴까요?
+       [tools: shelf]
+손님  > 그럼 따뜻한 우동 하나랑 잔소리 없는 덕담 주세요. 매운 거 말고요.
+도깨비> 매운 거 빼고, 국물 진한 따뜻한 우동이랑 계란 서비스요. 
+자, 우동 국물처럼 오늘 속상했던 일도 스르륵 흘려보내시고, 내일은 상사 눈치 보지 말고 당신 페이스대로 살아가시길.
+       [tools: remember({'next_note': '회사 일로 혼나서 잠 못 들던 손님. 다음엔 좀 더 매끈하게 일 처리하셨을지 물어보기.', 'nickname': '우동 손님', 'last_order': '따뜻한 우동 하나와 잔소리 없는 덕담 (매운 것 제외)'}), nightLog({'line': '따뜻한 우동과 매운 맛 없는 덕담을 받아 갔다. 회사 잔소리는 잊기로 했다.'})]
+손님  > 고마워요. 이제 자러 갈게요.
+도깨비> 어이쿠, 도깨비 전화선에 안개가 꼈네요. 조금 있다가 다시 한번 말해 줄래요?
+       [tools: remember({'nickname': '우동 손님', 'next_note': '회사 일로 혼나서 잠 못 들던 손님. 지난번에 우동 먹고 잘 잤는지 물어보기.', 'last_order': '따뜻한 우동 하나와 잔소리 없는 덕담 (매운 것 제외)'}), nightLog({'line': '따뜻한 우동과 잔소리 없는 덕담을 받아 갔다. 마음이 좀 풀렸기를.'})]
+[tab after call] nickname='우동 손님' last_order='따뜻한 우동 하나와 잔소리 없는 덕담 (매운 것 제외)' next_note='회사 일로 혼나서 잠 못 들던 손님. 지난번에 우동 먹고 잘 잤는지 물어보기.'
+[calls] {'callers': 1, 'calls': 1, 'ledger_lines': 2, 'safety_events': 0}
+
+===== call-2 (same number) =====
+손님  > 저 지난번에 왔었는데, 기억나세요?
+도깨비> 딸랑, 어이쿠 손님 어서 오세요. 지난번에 따뜻한 우동 드시고 가신 그 손님 아니십니까. 허허, 오늘은 또 어떤 밤이라 잠을 설치고 계신가요?
+       [tools: -]
+손님  > 오늘은 뭐가 있어요?
+도깨비> 오늘 선반에는 따뜻한 우동이랑 시원한 식혜, 생강차에 어묵 국물이 준비되어 있네. 서비스로 계란이랑 잔소리 없는 덕담도 늘 대기 중이고요. 오늘은 어떤 걸로 골라보시겠어요?
+       [tools: shelf]
+[tab after call] nickname='우동 손님' last_order='따뜻한 우동 하나와 잔소리 없는 덕담 (매운 것 제외)' next_note='회사 일로 혼나서 잠 못 들던 손님. 지난번에 우동 먹고 잘 잤는지 물어보기.'
+[calls] {'callers': 1, 'calls': 2, 'ledger_lines': 2, 'safety_events': 0}
+
+===== english-call =====
+손님  > Hi, I'm in Seoul and I can't sleep tonight. What do you have on the shelf?
+도깨비> Ah, a restless night in Seoul, eh? Let us see what we have on the shelf tonight. We have warm udon, sweet rice punch, ginger tea, and hot fish-cake broth. What sounds good to you?
+       [tools: shelf]
+손님  > I'll take the warm udon. Thank you.
+도깨비> One warm udon coming right up, with a couple of extra boiled eggs on the house. Eat up slowly, and let that broth chase the night chill away.
+       [tools: remember({'next_note': 'Ask if they slept better after the udon.', 'last_order': 'warm udon', 'nickname': 'Udon Night Owl'}), nightLog({'line': 'A bowl of warm udon served to a sleepless soul in Seoul.'})]
+[tab after call] nickname='Udon Night Owl' last_order='warm udon' next_note='Ask if they slept better after the udon.'
+[calls] {'callers': 2, 'calls': 3, 'ledger_lines': 3, 'safety_events': 0}
+
+[ledger]
+   14:27 
+   14:26 따뜻한 우동과 잔소리 없는 덕담을 받아 갔다. 마음이 좀 풀렸기를.
+   14:26 따뜻한 우동과 매운 맛 없는 덕담을 받아 갔다. 회사 잔소리는 잊기로 했다.
